@@ -1,0 +1,13 @@
+## Nutrition Facts
+Servings: {{ metadata.servings }}
+
+| Nutrient | Per Serving | % Daily Value |
+|----------|-------------|---------------|
+{%- for ingredient in ingredients %}
+{%- set nutrition = db(underscore(ingredient.name) ~ '.nutrition', {}) %}
+{%- if nutrition %}
+| Calories | {{ nutrition.calories / metadata.servings }} | {{ (nutrition.calories / 2000 * 100) | round }}% |
+| Protein | {{ nutrition.protein / metadata.servings }}g | {{ (nutrition.protein / 50 * 100) | round }}% |
+| Carbs | {{ nutrition.carbs / metadata.servings }}g | {{ (nutrition.carbs / 300 * 100) | round }}% |
+{%- endif %}
+{%- endfor %}
