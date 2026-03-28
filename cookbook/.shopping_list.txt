@@ -1,0 +1,5 @@
+# Shopping List
+# Format: path<TAB>name<TAB>scale
+
+Shared/Pizza Dough.cook	Pizza Dough	1
+Breakfast/Easy Pancakes.cook	Easy Pancakes	1
